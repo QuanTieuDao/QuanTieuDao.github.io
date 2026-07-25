@@ -60,3 +60,6 @@ After deploying the Frontend, add the CloudFront domain to the list of **Allowed
 
 Verify that the route has been successfully integrated with the Lambda function.
 
+{{% notice note %}}
+The JWT Authorizer requires the Frontend to send an Access Token or ID Token in the `Authorization` header. Users who are not authenticated will receive an `Unauthorized` response.
+{{% /notice %}}

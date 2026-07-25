@@ -50,3 +50,10 @@ zip -r ai-analysis-package.zip .
 
 ![Create ZIP package](/images/5-Workshop/5.6/5.6.1/5.6.1.2.png)
 
+{{% notice warning %}}
+Compress only the files and folders inside the `ai-analysis-package` directory. Do **not** compress the parent directory; otherwise, AWS Lambda may not be able to locate the `lambda_function.py` file.
+{{% /notice %}}
+
+{{% notice note %}}
+If the `pypdf` library is missing, the Lambda function cannot process PDF documents. If the `python-docx` library is missing, the Lambda function cannot extract content from DOCX documents.
+{{% /notice %}}

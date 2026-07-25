@@ -27,3 +27,10 @@ The following tasks will be completed:
 
 After completing this section, the system will be able to automatically extract document content, analyze indicators such as phishing, social engineering, credential theft, impersonation, payment fraud, and prompt injection, and then send the result to the Decision Engine for the next processing step.
 
+{{% notice warning %}}
+Document content is sent to the AI model only after Amazon GuardDuty returns `NO_THREATS_FOUND`. If GuardDuty returns `THREATS_FOUND`, the document must not be sent to Bedrock Mantle.
+{{% /notice %}}
+
+{{% notice note %}}
+The Bedrock Mantle API Key must be stored in AWS Secrets Manager. Do not store the API Key directly in the Lambda source code or in environment variables.
+{{% /notice %}}

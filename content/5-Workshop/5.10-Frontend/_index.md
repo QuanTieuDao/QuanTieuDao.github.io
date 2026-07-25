@@ -24,3 +24,7 @@ Complete the pages in order:
 4. [Deploy Amazon CloudFront](5.10.4-deploy-cloudfront/)
 
 The browser never receives AWS access keys and never accesses the data buckets directly except through short-lived S3 presigned URLs. All API authorization remains enforced by API Gateway and Lambda.
+
+{{% notice warning %}}
+Values whose names begin with `VITE_` are included in the browser bundle. Use them only for public configuration such as IDs, domains, regions, and API URLs. Never put passwords, client secrets, AWS keys, or presigned URLs in frontend environment files.
+{{% /notice %}}

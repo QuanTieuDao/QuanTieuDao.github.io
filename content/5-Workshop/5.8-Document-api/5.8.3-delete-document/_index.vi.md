@@ -146,3 +146,6 @@ Khi xóa thành công, API trả:
 
 ![Delete document successfully](/images/5-Workshop/5.8/5.8.3/5.8.3.1.png)
 
+{{% notice note %}}
+Đây là cơ chế soft delete đối với metadata. Item vẫn được giữ trong DynamoDB với trạng thái `DELETED`, nhưng object tương ứng đã bị xóa khỏi Amazon S3.
+{{% /notice %}}

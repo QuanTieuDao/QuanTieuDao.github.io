@@ -107,3 +107,14 @@ SecureDocDecisionEngine
 
 The Decision Engine then moves the document to the appropriate storage location based on the final decision.
 
+{{% notice note %}}
+Documents with a risk score between `0` and `20`, sufficient confidence, and no detected security threats are recommended as `ALLOW`.
+{{% /notice %}}
+
+{{% notice note %}}
+Documents with ambiguous analysis results, low confidence, or inconsistencies between the AI model and local security rules are assigned the `REVIEW` status for administrator evaluation.
+{{% /notice %}}
+
+{{% notice warning %}}
+If a `pypdf` or `python-docx` library error occurs, verify that the required libraries are included in the deployment ZIP package. If a TXT file cannot be decoded, save the file using UTF-8 or another encoding supported by the Lambda function.
+{{% /notice %}}

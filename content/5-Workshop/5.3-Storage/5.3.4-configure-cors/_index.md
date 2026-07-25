@@ -78,3 +78,10 @@ Perform this step only if the frontend needs to download or preview documents di
 ]
 ```
 
+{{% notice warning %}}
+Do not use `*` for **AllowedOrigins** in the production environment. Allow only the localhost domain during development and the official CloudFront domain of the project.
+{{% /notice %}}
+
+{{% notice note %}}
+CORS does not make the bucket public. Access permissions are still controlled by IAM, bucket policies, and Presigned URLs.
+{{% /notice %}}

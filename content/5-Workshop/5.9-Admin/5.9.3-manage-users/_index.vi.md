@@ -191,4 +191,6 @@ Execution role:
 
 ![Manage users successfully](/images/5-Workshop/5.9/5.9.3/5.9.3.1.png)
 
-
+{{% notice note %}}
+Lambda hiện hỗ trợ liệt kê, xem chi tiết, khóa và mở khóa tài khoản. Mã nguồn không triển khai chức năng tạo, xóa người dùng hoặc thay đổi group.
+{{% /notice %}}

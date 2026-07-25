@@ -6,7 +6,7 @@ chapter : false
 pre : " <b> 5.10.1 </b> "
 ---
 
-Create a single-page application using React, TypeScript, and [Vite](https://vite.dev/guide/). The current Vite documentation requires Node.js `20.19+` or `22.12+`. Use a supported Node.js LTS version that meets this requirement.
+Create a single-page application using React, TypeScript, and [Vite](https://vite.dev/guide/). The current Vite documentation requires Node.js `20.19+` or `22.12+`. Use a supported Node.js LTS version that satisfies this requirement.
 
 ## Initialize the project
 
@@ -79,7 +79,7 @@ VITE_API_BASE_URL=https://<api-id>.execute-api.ap-southeast-1.amazonaws.com
 
 ![env systems](/images/5-Workshop/5.10/5.10.1/5.10.1.2.png)
 
-Copy the file to `.env.local`, replace the sample values, and ensure that Git ignores `.env.local`. Do not include `https://` in `VITE_COGNITO_DOMAIN`; the Amplify configuration accepts only the domain name.
+Copy it to `.env.local`, replace the sample values, and ensure Git ignores `.env.local`. Do not include `https://` in `VITE_COGNITO_DOMAIN`; the Amplify configuration expects only the domain name.
 
 ## Connect to the existing Cognito User Pool
 
@@ -104,9 +104,9 @@ window.location.assign(
 
 ![cognito service](/images/5-Workshop/5.10/5.10.1/5.10.1.3.png)
 
-This configuration directly connects the Amplify client library to the Cognito User Pool and App Client created in Section 5.2. It does not create an additional backend.
+This configuration connects the Amplify client library directly to the existing Cognito User Pool and App Client created in Section 5.2. It does not create any additional backend services.
 
-Import the configuration before rendering React in `src/main.tsx`:
+Import the Amplify configuration before rendering the React application in `src/main.tsx`:
 
 ```tsx
 import "./lib/amplify";
@@ -126,7 +126,7 @@ createRoot(document.getElementById("root")!).render(
 
 ## Add sign-in and session management
 
-Use the Amplify Auth modular API:
+Use the modular Amplify Auth API:
 
 ```ts
 import { authService } from "../services/authService";
@@ -167,7 +167,7 @@ export async function loadSession() {
 }
 ```
 
-Example authentication code:
+Authentication example code:
 
 ![Auth systems](/images/5-Workshop/5.10/5.10.1/5.10.1.4.png)
 
@@ -191,6 +191,10 @@ Create the following routes:
 /admin/documents/:documentId/review
 ```
 
-Require an authenticated session for all document-related routes. Display the **Admin** menu only when the user's access token contains the `Admin` group, and protect all `/admin/*` routes using the same condition on the frontend.
+Require an authenticated session for all document-related routes. Display the **Admin** menu only when the access token contains the `Admin` group, and protect all `/admin/*` routes using the same condition on the frontend.
 
-Before continuing, verify that signing in redirects the user to Amazon Cognito, the callback returns to `/callback`, refreshing the page preserves the session, signing out redirects to `/`, and standard users cannot access the Admin routes.
+{{% notice warning %}}
+Frontend group checks protect only the user interface. The API Gateway and all administrative Lambda functions implemented in Section 5.9 must still validate the JWT token and verify membership in the `Admins` group.
+{{% /notice %}}
+
+Before proceeding, verify that sign-in redirects to Cognito, the callback returns to `/callback`, refresh preserves the session, logout redirects to `/`, and regular users cannot access Admin routes.

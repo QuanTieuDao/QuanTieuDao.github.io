@@ -52,3 +52,7 @@ Lọc danh sách tài liệu
 → Gọi SecureDocDecisionEngine
 → Di chuyển tài liệu đến vùng lưu trữ phù hợp
 ```
+
+{{% notice note %}}
+Các Lambda quản trị đều kiểm tra claim `cognito:groups` trong JWT Token. Tài khoản không thuộc nhóm `Admin` sẽ bị từ chối truy cập.
+{{% /notice %}}

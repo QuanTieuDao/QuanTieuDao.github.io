@@ -2900,3 +2900,10 @@ Lambda thực hiện các bước chính:
 + Lưu kết quả vào DynamoDB.
 + Gọi `SecureDocDecisionEngine` để xử lý quyết định cuối cùng.
 
+{{% notice warning %}}
+Giá trị `QUARANTINE_BUCKET` phải là tên bucket, không phải ARN hoặc đường dẫn chứa prefix. Trong dự án này, prefix `quarantine/` được lấy trực tiếp từ S3 object key.
+{{% /notice %}}
+
+{{% notice note %}}
+Lambda chỉ gửi tài liệu sang AI khi GuardDuty trả về `NO_THREATS_FOUND`. Nếu GuardDuty phát hiện mã độc, nội dung tài liệu không được gửi đến Bedrock Mantle.
+{{% /notice %}}

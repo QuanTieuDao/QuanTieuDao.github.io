@@ -148,3 +148,6 @@ Response thành công:
 
 ![List documents successfully](/images/5-Workshop/5.8/5.8.1/5.8.1.1.png)
 
+{{% notice note %}}
+Lambda sử dụng `Query` trên `UserCreatedAtIndex` thay vì `Scan` toàn bộ bảng để chỉ lấy tài liệu của người dùng hiện tại.
+{{% /notice %}}

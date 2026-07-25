@@ -53,3 +53,6 @@ Sau khi triển khai Frontend, bổ sung domain CloudFront vào danh sách Allow
 
 Kiểm tra route đã được liên kết với Lambda thành công.
 
+{{% notice note %}}
+JWT Authorizer yêu cầu Frontend gửi Access Token hoặc ID Token trong header `Authorization`. Người dùng chưa đăng nhập sẽ nhận phản hồi `Unauthorized`.
+{{% /notice %}}

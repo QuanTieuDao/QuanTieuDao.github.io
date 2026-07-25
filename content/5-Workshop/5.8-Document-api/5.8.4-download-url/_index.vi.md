@@ -114,3 +114,6 @@ Response thành công:
 }
 ```
 
+{{% notice note %}}
+Bucket vẫn được giữ ở chế độ private. Presigned URL chỉ cấp quyền tải tạm thời đối với một object cụ thể trong prefix `clean/`.
+{{% /notice %}}

@@ -11,6 +11,10 @@ In this workshop, you will build a serverless platform on AWS that accepts docum
 
 The solution combines synchronous APIs with an event-driven processing pipeline. Users and administrators interact through a React application, while Amazon Cognito, Amazon API Gateway, AWS Lambda, Amazon S3, Amazon DynamoDB, Amazon SQS, Amazon EventBridge, Amazon GuardDuty Malware Protection, Amazon Bedrock Mantle, Amazon CloudFront, and Amazon CloudWatch provide the managed backend services.
 
+{{% notice warning %}}
+Build this workshop in a non-production AWS account or an isolated sandbox. Some services can incur charges while resources remain active. Complete [5.12 Cleanup](5.12-cleanup/) after testing.
+{{% /notice %}}
+
 ## What you will build
 
 By the end of the workshop, the platform will provide:

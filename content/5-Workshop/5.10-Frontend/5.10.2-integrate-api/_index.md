@@ -1,5 +1,5 @@
 ---
-title : "Integrate Authentication and APIs"
+title : "Authentication and API Integration"
 date : 2024-01-01
 weight : 2
 chapter : false
@@ -10,7 +10,7 @@ Connect the React application to the authenticated HTTP API, then upload files d
 
 ## Create an authenticated API client
 
-The application creates a shared Axios client in `src/lib/apiClient.ts`:
+Create a shared Axios client in `src/lib/apiClient.ts`:
 
 ```ts
 import axios, {
@@ -80,7 +80,7 @@ cognito_access_token
 cognito_refresh_token
 ```
 
-A refresh token is issued only when the Cognito App Client is configured to use the Authorization Code flow and the sign-in process returns a refresh token. The application never prints tokens to the console and never sends the refresh token to Amazon API Gateway.
+A refresh token is issued only when the Cognito App Client supports the Authorization Code flow and the initial sign-in returns a refresh token. The application does not print tokens to the console or send the refresh token to Amazon API Gateway.
 
 ```mermaid
 flowchart LR
@@ -93,20 +93,20 @@ flowchart LR
     REFRESH -->|"Refresh failed"| LOGIN["Clear session and redirect to /login"]
 ```
 
-The interceptor only treats HTTP `401` responses as expired session scenarios. CORS errors, network failures, `403`, `404`, and server errors are not treated as expired token errors.
+The interceptor treats only HTTP `401` responses as expired-session events. CORS errors, network failures, `403`, `404`, or server errors are not mistakenly treated as expired access tokens.
 
-## Implement the document APIs
+## Implement document APIs
 
-User operations use the following endpoints:
+The application uses the following document endpoints:
 
 | Function | Method | Endpoint |
 |---|---:|---|
 | List documents | `GET` | `/documents` |
 | Get document details | `GET` | `/documents/{documentId}` |
-| Get scan results | `GET` | `/documents/{documentId}/scan-result` |
-| Request an upload URL | `POST` | `/upload-url` |
-| Request a download URL | `GET` | `/documents/{documentId}/download-url` |
-| Delete a document | `DELETE` | `/documents/{documentId}` |
+| Get scan result | `GET` | `/documents/{documentId}/scan-result` |
+| Request upload URL | `POST` | `/upload-url` |
+| Request download URL | `GET` | `/documents/{documentId}/download-url` |
+| Delete document | `DELETE` | `/documents/{documentId}` |
 
 Example service for listing documents and retrieving document details:
 
@@ -130,11 +130,11 @@ export async function getDocument(documentId: string) {
 }
 ```
 
-## Upload files using Presigned URLs
+## Upload files using a Presigned URL
 
 The upload process consists of two requests:
 
-1. Send file metadata to the API to obtain a Presigned URL.
+1. Send file metadata to the backend to obtain a Presigned URL.
 2. Upload the file directly to Amazon S3 using an HTTP `PUT` request.
 
 ```ts
@@ -188,6 +188,12 @@ export async function uploadFileToS3(
 }
 ```
 
+{{% notice warning %}}
+The `PUT` request to the Amazon S3 Presigned URL must not use `apiClient` and must not include the Cognito access token. The `Content-Type` header must exactly match the content type specified when requesting the Presigned URL.
+{{% /notice %}}
+
+The frontend continuously polls the document processing status until one of the following states is returned:
+
 ```text
 SAFE
 REJECTED
@@ -198,11 +204,11 @@ DECISION_ERROR
 DELETED
 ```
 
-Polling also stops when the component is unmounted, the browser goes offline, or the configured timeout is reached. The **Refresh Status** button allows users to retry without creating another upload.
+Polling also stops when the component is unmounted, the browser goes offline, or the configured timeout expires. The **Refresh Status** button allows the user to manually retry without creating another upload request.
 
 ## Download and delete documents
 
-Display the download button only when the document status is `SAFE`, the final decision is `ALLOW`, and the backend returns `downloadAvailable: true`.
+Display the **Download** button only when the document status is `SAFE`, the final decision is `ALLOW`, and the backend returns `downloadAvailable: true`.
 
 ```ts
 export async function getDownloadUrl(documentId: string) {
@@ -222,31 +228,31 @@ export async function deleteDocument(documentId: string) {
 }
 ```
 
-The Presigned download URL has a short expiration time. The frontend requests the URL only when the user clicks the download button, then immediately opens the returned URL. The URL must not be stored in local storage or written to the browser console.
+Presigned download URLs have a short lifetime. The frontend requests the URL only when the user clicks **Download**, then immediately opens the returned URL. Do not store Presigned URLs in local storage or write them to the browser console.
 
 ## Integrate the administration pages
 
-User management endpoints:
+User administration endpoints:
 
 | Function | Method | Endpoint |
 |---|---:|---|
 | List users | `GET` | `/admin/users` |
 | Get user details | `GET` | `/admin/users/{username}` |
-| Enable a user | `POST` | `/admin/users/{username}/enable` |
-| Disable a user | `POST` | `/admin/users/{username}/disable` |
+| Enable user | `POST` | `/admin/users/{username}/enable` |
+| Disable user | `POST` | `/admin/users/{username}/disable` |
 
 Document administration endpoints:
 
 | Function | Method | Endpoint |
 |---|---:|---|
 | List all documents | `GET` | `/admin/documents?status=all&limit=100` |
-| Get review details and history | `GET` | `/admin/documents/{documentId}/review` |
+| Get review information and history | `GET` | `/admin/documents/{documentId}/review` |
 | Get preview URL | `GET` | `/admin/documents/{documentId}/preview-url` |
-| Submit a review decision | `POST` | `/admin/documents/{documentId}/review` |
+| Submit review decision | `POST` | `/admin/documents/{documentId}/review` |
 
-Do not call `GET /admin/documents/{documentId}` because the backend does not expose this route. The review details page must retrieve information from the `/review` endpoint, while the document preview must be obtained separately from `/preview-url`.
+Do not call `GET /admin/documents/{documentId}` because the backend does not provide this route. The review details page must retrieve data from the `/review` endpoint, while the document preview must be requested separately through `/preview-url`.
 
-The review request payload uses `decision` and `reason`:
+The review payload uses `decision` and `reason`:
 
 ```ts
 type ReviewDecision = "APPROVE" | "REJECT";
@@ -276,17 +282,17 @@ export async function submitReview(
 }
 ```
 
-Unified error handling:
+Handle errors consistently:
 
-- `401`: End the current session and start the sign-in process again.
+- `401`: End the current session and redirect the user to sign in again.
 - `403`: Display **Access Denied** without exposing the Admin interface.
-- `404`: Display **Document Not Found** without revealing ownership information.
+- `404`: Display **Document not found** without revealing resource ownership.
 - `409`: Reload the document because its processing or review status has changed.
-- `429`: Wait and retry using a bounded exponential backoff strategy.
-- `5xx`: Display a generic error message and the request ID if provided by the API.
+- `429`: Retry using limited exponential backoff.
+- `5xx`: Display a generic error message together with the request ID if provided by the API.
 
 ## Verify CORS and the complete workflow
 
-Amazon API Gateway must allow the frontend origin together with the `Authorization` and `Content-Type` headers. The quarantine bucket CORS configuration created in Section 5.3 must allow the `PUT` method.
+The HTTP API must allow the frontend origin together with the `Authorization` and `Content-Type` headers. The quarantine bucket CORS configuration created in Section 5.3 must allow the `PUT` method.
 
-Test the complete workflow, including user sign-in, paginated document listing, document upload, status polling, document download, document deletion, administrator review, and user management. Verify that AWS credentials, access tokens, Presigned URLs, or untrusted extracted document content do not appear in application logs or browser storage created by your code.
+Test user sign-in, document pagination, uploads, status polling, downloads, deletions, administrator reviews, and user management. Verify that AWS credentials, access tokens, Presigned URLs, and untrusted extracted document content never appear in logs or browser storage created by your application.

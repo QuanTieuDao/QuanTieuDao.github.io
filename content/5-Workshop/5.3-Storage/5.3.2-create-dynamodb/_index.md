@@ -66,3 +66,6 @@ This index allows documents to be queried by owner and upload time.
 }
 ```
 
+{{% notice note %}}
+When creating the table, you only need to define the primary key and the Global Secondary Index. All other attributes are automatically added by the Lambda functions as documents are uploaded and processed.
+{{% /notice %}}

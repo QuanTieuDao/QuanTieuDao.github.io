@@ -191,3 +191,6 @@ Execution role:
 
 ![Manage users successfully](/images/5-Workshop/5.9/5.9.3/5.9.3.1.png)
 
+{{% notice note %}}
+The Lambda function currently supports listing users, viewing user details, disabling accounts, and enabling accounts. Creating users, deleting users, and changing user group memberships are not implemented in the current version.
+{{% /notice %}}

@@ -54,3 +54,10 @@ Role thực thi của Lambda cần có quyền đọc secret:
 
 ![Secret name](/images/5-Workshop/5.6/5.6.2/5.6.2.2.png)
 
+{{% notice warning %}}
+Không ghi trực tiếp Mantle API Key vào mã nguồn Lambda hoặc Environment variables. API Key nên được lưu trong AWS Secrets Manager để hạn chế rò rỉ thông tin xác thực.
+{{% /notice %}}
+
+{{% notice note %}}
+Lambda sử dụng API tương thích với Chat Completions tại đường dẫn `/chat/completions` và yêu cầu Mantle trả về đúng một JSON object để hệ thống xử lý tự động.
+{{% /notice %}}

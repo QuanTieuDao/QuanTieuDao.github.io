@@ -24,3 +24,10 @@ The following tasks will be completed:
 
 After completing this section, the system will be able to automatically classify documents based on security scan results and AI analysis while also allowing administrators to process documents that require manual review.
 
+{{% notice warning %}}
+If Amazon GuardDuty returns `THREATS_FOUND`, the document must always be processed as `REJECT`. The AI result or a manual decision must not override a malware detection result.
+{{% /notice %}}
+
+{{% notice note %}}
+Moving a document in Amazon S3 is performed by copying the object to the destination prefix, verifying the new object, and then deleting the original object from `quarantine/`.
+{{% /notice %}}

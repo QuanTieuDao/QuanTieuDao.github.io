@@ -62,3 +62,10 @@ sourceCleanupStatus = COMPLETED
 
 ![Clean object](/images/5-Workshop/5.7/5.7.2/5.7.2.3.png)
 
+{{% notice note %}}
+Quá trình di chuyển trong Amazon S3 thực chất gồm hai bước: sao chép object sang đường dẫn mới và xóa object ở đường dẫn cũ.
+{{% /notice %}}
+
+{{% notice warning %}}
+Decision Engine xác minh object đích trước khi xóa object nguồn. Cơ chế này giúp hạn chế mất tài liệu nếu thao tác sao chép gặp lỗi.
+{{% /notice %}}

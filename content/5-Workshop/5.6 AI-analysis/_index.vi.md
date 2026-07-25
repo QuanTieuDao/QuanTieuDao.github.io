@@ -27,3 +27,10 @@ Các nội dung thực hiện gồm:
 
 Sau khi hoàn thành, hệ thống có thể tự động trích xuất nội dung tài liệu, phân tích các dấu hiệu như phishing, social engineering, đánh cắp thông tin xác thực, giả mạo, gian lận thanh toán và prompt injection, sau đó chuyển kết quả đến Decision Engine để xử lý bước tiếp theo.
 
+{{% notice warning %}}
+Chỉ gửi nội dung tài liệu sang AI sau khi Amazon GuardDuty trả về `NO_THREATS_FOUND`. Nếu phát hiện `THREATS_FOUND`, tài liệu không được gửi đến Bedrock Mantle.
+{{% /notice %}}
+
+{{% notice note %}}
+Bedrock Mantle API Key phải được lưu trong AWS Secrets Manager. Không lưu trực tiếp API Key trong mã nguồn Lambda hoặc Environment variables.
+{{% /notice %}}

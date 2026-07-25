@@ -67,3 +67,6 @@ Sau khi tạo xong, kiểm tra danh sách có đủ ba bucket.
 
 ![S3 bucket list](/images/5-Workshop/5.3/5.3.1/5.3.1.3.png)
 
+{{% notice note %}}
+Giữ **Block Public Access** ở trạng thái bật cho cả ba bucket. Frontend sẽ tải tài liệu lên bằng Presigned URL nên không cần mở quyền public cho bucket.
+{{% /notice %}}

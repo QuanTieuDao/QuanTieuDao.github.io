@@ -23,3 +23,11 @@ Các nội dung thực hiện gồm:
 3. [Chuyển tài liệu bị từ chối](5.7.3-move-reject-file/)
 
 Sau khi hoàn thành, hệ thống có thể tự động phân loại tài liệu dựa trên kết quả bảo mật và phân tích AI, đồng thời hỗ trợ quản trị viên xử lý các tài liệu cần đánh giá thủ công.
+
+{{% notice warning %}}
+Nếu Amazon GuardDuty trả về `THREATS_FOUND`, tài liệu luôn được xử lý theo hướng `REJECT`. Kết quả AI hoặc quyết định thủ công không được phép ghi đè kết quả phát hiện mã độc.
+{{% /notice %}}
+
+{{% notice note %}}
+Quá trình di chuyển tài liệu trong Amazon S3 được thực hiện bằng cách sao chép object sang prefix đích, xác minh object mới và sau đó xóa object cũ trong `quarantine/`.
+{{% /notice %}}

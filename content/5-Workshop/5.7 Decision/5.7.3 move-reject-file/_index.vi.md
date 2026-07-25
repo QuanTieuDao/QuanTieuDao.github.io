@@ -56,3 +56,11 @@ status = MANUAL_REVIEW
 reviewStatus = PENDING
 finalDecision = PENDING
 ```
+
+{{% notice warning %}}
+Nếu GuardDuty phát hiện `THREATS_FOUND`, kết quả AI không được phép ghi đè quyết định. Tài liệu luôn được xử lý theo hướng `REJECT`.
+{{% /notice %}}
+
+{{% notice note %}}
+Tài liệu ở trạng thái `MANUAL_REVIEW` vẫn nằm trong vùng `quarantine/` cho đến khi quản trị viên chọn `ALLOW` hoặc `REJECT`.
+{{% /notice %}}

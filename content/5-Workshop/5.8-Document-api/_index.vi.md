@@ -46,3 +46,6 @@ GET    /documents/{documentId}/scan-result
 
 Mỗi Lambda lấy định danh người dùng từ claim `sub` trong JWT Token. Trước khi trả dữ liệu, tải tài liệu hoặc xóa tài liệu, Lambda đều kiểm tra thuộc tính `userId` của tài liệu có trùng với người dùng đang đăng nhập hay không.
 
+{{% notice note %}}
+Các tài liệu bị đánh dấu `DELETED` không còn được hiển thị trong danh sách tài liệu. Tài liệu chỉ được tải xuống khi đã có trạng thái `SAFE`, quyết định cuối cùng là `ALLOW` và object nằm trong prefix `clean/`.
+{{% /notice %}}

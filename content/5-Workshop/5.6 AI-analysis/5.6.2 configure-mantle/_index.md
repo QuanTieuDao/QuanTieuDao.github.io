@@ -53,3 +53,10 @@ The Lambda execution role must have permission to read the secret:
 
 ![Secret name](/images/5-Workshop/5.6/5.6.2/5.6.2.2.png)
 
+{{% notice warning %}}
+Do **not** store the Bedrock Mantle API Key directly in the Lambda source code or as an environment variable. Instead, store the API Key in AWS Secrets Manager to reduce the risk of exposing sensitive credentials.
+{{% /notice %}}
+
+{{% notice note %}}
+The Lambda function uses the Chat Completions-compatible API at the `/chat/completions` endpoint and expects Amazon Bedrock Mantle to return a single valid JSON object for automated processing.
+{{% /notice %}}

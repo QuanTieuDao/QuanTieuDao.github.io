@@ -25,3 +25,6 @@ Sau khi hoàn thành, hệ thống có thể:
 + Cấp Presigned URL để Frontend tải file trực tiếp lên Amazon S3.
 + Giới hạn thời gian sử dụng URL và không công khai S3 bucket.
 
+{{% notice note %}}
+Tài liệu mới được tải lên prefix `quarantine/` và chưa được xem là an toàn. Tài liệu chỉ được chuyển sang vùng lưu trữ an toàn sau khi hoàn thành quá trình quét malware, phân tích AI và đưa ra quyết định.
+{{% /notice %}}

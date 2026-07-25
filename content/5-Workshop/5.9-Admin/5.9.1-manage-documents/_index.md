@@ -164,6 +164,9 @@ Successful response:
 }
 ```
 
+{{% notice note %}}
+The value `status=ALL` is implemented by executing multiple `Query` operations for the supported administrative statuses instead of performing a full table `Scan`.
+{{% /notice %}}
 
 ## Preview documents for review
 
@@ -280,3 +283,7 @@ TXT or DOCX response:
 ```
 
 ![Manage documents successfully](/images/5-Workshop/5.9/5.9.1/5.9.1.1.png)
+
+{{% notice warning %}}
+Although the `ALLOWED_PREVIEW_STATUS` environment variable is configured, the current implementation directly checks the `MANUAL_REVIEW` and `PENDING_REVIEW` statuses in the source code.
+{{% /notice %}}

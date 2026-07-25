@@ -107,3 +107,14 @@ SecureDocDecisionEngine
 
 Decision Engine tiếp tục chuyển tài liệu đến vùng lưu trữ phù hợp.
 
+{{% notice note %}}
+Tài liệu có điểm rủi ro từ `0` đến `20`, độ tin cậy đạt yêu cầu và không có tín hiệu nguy hiểm sẽ được đề xuất `ALLOW`.
+{{% /notice %}}
+
+{{% notice note %}}
+Tài liệu có kết quả không rõ ràng, độ tin cậy thấp hoặc có sự khác biệt giữa mô hình AI và quy tắc cục bộ sẽ được chuyển sang `REVIEW` để quản trị viên đánh giá.
+{{% /notice %}}
+
+{{% notice warning %}}
+Nếu xuất hiện lỗi thiếu thư viện `pypdf` hoặc `python-docx`, hãy kiểm tra lại file ZIP. Nếu file TXT không thể giải mã, hãy lưu lại tài liệu bằng UTF-8 hoặc một encoding được Lambda hỗ trợ.
+{{% /notice %}}

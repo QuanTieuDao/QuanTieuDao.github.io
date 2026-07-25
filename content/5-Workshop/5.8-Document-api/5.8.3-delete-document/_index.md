@@ -145,3 +145,7 @@ If the document is deleted successfully, the API returns:
 ```
 
 ![Delete document successfully](/images/5-Workshop/5.8/5.8.3/5.8.3.1.png)
+
+{{% notice note %}}
+This implementation uses a **soft delete** mechanism for document metadata. The item remains in Amazon DynamoDB with the status `DELETED`, while the corresponding object is permanently removed from Amazon S3.
+{{% /notice %}}

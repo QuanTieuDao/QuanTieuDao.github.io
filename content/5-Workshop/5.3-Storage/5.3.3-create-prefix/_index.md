@@ -84,3 +84,6 @@ CLEAN_PREFIX=documents/
 REJECTED_PREFIX=rejected/
 ```
 
+{{% notice note %}}
+You do not need to manually create the year, month, and day prefixes. When the Lambda function uploads an object using the corresponding key, the Amazon S3 Console automatically displays the prefix hierarchy.
+{{% /notice %}}

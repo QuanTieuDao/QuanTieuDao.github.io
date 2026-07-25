@@ -106,3 +106,7 @@ Trong S3 console, xác nhận bucket có `index.html` và `assets/`. Kiểm tra 
 ![uploaded](/images/5-Workshop/5.10/5.10.3/5.10.3.4.png)
 
 Mở trực tiếp S3 object URL phải nhận Access Denied. Đây là kết quả mong đợi; chỉ CloudFront distribution ở bước tiếp theo được cấp quyền đọc.
+
+{{% notice warning %}}
+Không public bucket frontend và không thêm public-read ACL hoặc bucket policy `s3:GetObject` công khai. CloudFront Origin Access Control sẽ cung cấp quyền truy cập origin riêng tư.
+{{% /notice %}}

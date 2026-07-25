@@ -62,3 +62,10 @@ sourceCleanupStatus = COMPLETED
 
 ![Clean object](/images/5-Workshop/5.7/5.7.2/5.7.2.3.png)
 
+{{% notice note %}}
+Moving an object in Amazon S3 consists of two operations: copying the object to the new path and deleting it from the original path.
+{{% /notice %}}
+
+{{% notice warning %}}
+The Decision Engine verifies the destination object before deleting the source object. This mechanism reduces the risk of data loss if the copy operation fails.
+{{% /notice %}}

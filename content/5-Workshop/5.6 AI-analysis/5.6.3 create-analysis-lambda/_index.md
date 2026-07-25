@@ -2901,3 +2901,10 @@ The Lambda function performs the following main steps:
 + Saves the analysis result to Amazon DynamoDB.
 + Invokes `SecureDocDecisionEngine` to process the final decision.
 
+{{% notice warning %}}
+The `QUARANTINE_BUCKET` value must be the bucket name, not an ARN or a path containing a prefix. In this project, the `quarantine/` prefix is obtained directly from the S3 object key.
+{{% /notice %}}
+
+{{% notice note %}}
+The Lambda function sends a document to the AI service only when GuardDuty returns `NO_THREATS_FOUND`. If GuardDuty detects malware, the document content is not sent to Bedrock Mantle.
+{{% /notice %}}

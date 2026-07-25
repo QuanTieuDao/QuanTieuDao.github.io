@@ -56,3 +56,11 @@ status = MANUAL_REVIEW
 reviewStatus = PENDING
 finalDecision = PENDING
 ```
+
+{{% notice warning %}}
+If GuardDuty detects `THREATS_FOUND`, the AI result must not override the decision. The document is always processed as `REJECT`.
+{{% /notice %}}
+
+{{% notice note %}}
+A document with the `MANUAL_REVIEW` status remains in `quarantine/` until an administrator selects `ALLOW` or `REJECT`.
+{{% /notice %}}

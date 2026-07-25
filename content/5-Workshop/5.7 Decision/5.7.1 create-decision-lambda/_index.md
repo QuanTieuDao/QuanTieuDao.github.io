@@ -1401,3 +1401,10 @@ The Lambda function supports two decision sources:
 + `SYSTEM_RULES`: An automatic decision based on GuardDuty and AI results.
 + `ADMIN_REVIEW`: A manual decision submitted by an administrator through the document review API.
 
+{{% notice warning %}}
+The `ADMIN_GROUP` value must exactly match the group name in Amazon Cognito. If the group is named `Admins`, do not configure the value as `admin`.
+{{% /notice %}}
+
+{{% notice note %}}
+The Decision Engine allows a document to be moved to `clean/` only after GuardDuty returns `NO_THREATS_FOUND`.
+{{% /notice %}}

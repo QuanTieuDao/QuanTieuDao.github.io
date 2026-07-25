@@ -12,6 +12,10 @@ Trong workshop này, bạn sẽ xây dựng một nền tảng serverless trên 
 
 Giải pháp kết hợp API đồng bộ với quy trình xử lý hướng sự kiện. Người dùng và quản trị viên thao tác qua ứng dụng React; phần backend sử dụng các dịch vụ được quản lý gồm Amazon Cognito, Amazon API Gateway, AWS Lambda, Amazon S3, Amazon DynamoDB, Amazon SQS, Amazon EventBridge, Amazon GuardDuty Malware Protection, Amazon Bedrock Mantle, Amazon CloudFront và Amazon CloudWatch.
 
+{{% notice warning %}}
+Hãy thực hiện workshop trong tài khoản AWS phi sản xuất hoặc môi trường sandbox độc lập. Một số dịch vụ có thể phát sinh chi phí khi tài nguyên vẫn còn hoạt động. Hoàn thành [5.12 Dọn dẹp tài nguyên](5.12-cleanup/) sau khi kiểm thử.
+{{% /notice %}}
+
 ## Hệ thống bạn sẽ xây dựng
 
 Sau khi hoàn thành workshop, nền tảng sẽ có:

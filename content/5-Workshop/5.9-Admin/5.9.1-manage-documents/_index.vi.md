@@ -160,6 +160,10 @@ Response thành công:
 }
 ```
 
+{{% notice note %}}
+Giá trị `status=ALL` được xử lý bằng nhiều lệnh `Query` cho các trạng thái quản trị được hỗ trợ, không sử dụng `Scan` toàn bộ bảng.
+{{% /notice %}}
+
 ## Xem trước tài liệu cần đánh giá
 
 Lambda `secure-doc-admin-preview-url` được tích hợp với route:
@@ -276,3 +280,6 @@ Response TXT hoặc DOCX:
 
 ![Manage documents successfully](/images/5-Workshop/5.9/5.9.1/5.9.1.1.png)
 
+{{% notice warning %}}
+Biến `ALLOWED_PREVIEW_STATUS` đã được cấu hình nhưng mã nguồn hiện kiểm tra trực tiếp hai trạng thái `MANUAL_REVIEW` và `PENDING_REVIEW`.
+{{% /notice %}}

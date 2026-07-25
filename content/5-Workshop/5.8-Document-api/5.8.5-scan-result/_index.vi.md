@@ -185,3 +185,6 @@ Response thành công có dạng:
 
 ![Get scan result successfully](/images/5-Workshop/5.8/5.8.5/5.8.5.1.png)
 
+{{% notice note %}}
+Danh sách `threats`, `statusReasons`, `categories` và `suspiciousLinks` được giới hạn tối đa 20 phần tử. Mỗi chuỗi được giới hạn tối đa 500 ký tự trước khi trả về client.
+{{% /notice %}}

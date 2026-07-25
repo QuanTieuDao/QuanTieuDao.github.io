@@ -8,6 +8,10 @@ pre : " <b> 5.12. </b> "
 
 Delete the workshop resources after testing to prevent unintended cost and remove test data, credentials, and public endpoints.
 
+{{% notice danger %}}
+Cleanup is destructive and usually cannot be undone. Before deleting anything, verify the AWS account ID, every active Region, resource name, and whether the resource is shared with another workload. Never use this checklist unchanged in a production account.
+{{% /notice %}}
+
 Follow the order below. Removing IAM roles, buckets, or tables too early can leave services unable to finish processing or make dependent resources harder to delete.
 
 ## 1. Record evidence and verify scope
@@ -165,6 +169,10 @@ securedocs-frontend-<account-id>
 2. Choose **Empty** in the S3 console and confirm permanent deletion.
 3. When versioning is enabled or suspended, verify that **all object versions and all delete markers** are removed.
 4. Delete the empty bucket.
+
+{{% notice warning %}}
+`aws s3 rm --recursive` removes current objects but is not sufficient by itself for a versioned bucket; it can leave noncurrent versions and delete markers. A bucket cannot be deleted until every version and delete marker is gone.
+{{% /notice %}}
 
 Use a read-only check before deleting a bucket:
 

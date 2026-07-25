@@ -50,3 +50,10 @@ zip -r ai-analysis-package.zip .
 
 ![Create ZIP package](/images/5-Workshop/5.6/5.6.1/5.6.1.2.png)
 
+{{% notice warning %}}
+Phải nén trực tiếp các file và thư mục bên trong `ai-analysis-package`. Không nén thư mục cha, nếu không Lambda có thể không tìm thấy file `lambda_function.py`.
+{{% /notice %}}
+
+{{% notice note %}}
+Nếu thiếu `pypdf`, Lambda không thể xử lý PDF. Nếu thiếu `python-docx`, Lambda không thể trích xuất nội dung tài liệu DOCX.
+{{% /notice %}}

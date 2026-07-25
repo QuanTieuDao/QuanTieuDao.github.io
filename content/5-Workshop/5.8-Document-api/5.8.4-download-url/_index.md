@@ -114,3 +114,6 @@ A successful response is similar to the following:
 }
 ```
 
+{{% notice note %}}
+The Amazon S3 bucket remains private. The Presigned URL grants temporary download access to a single object stored in the `clean/` prefix.
+{{% /notice %}}

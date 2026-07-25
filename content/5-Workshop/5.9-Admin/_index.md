@@ -52,3 +52,7 @@ Filter the document list
 → Invoke SecureDocDecisionEngine
 → Move the document to the appropriate storage location
 ```
+
+{{% notice note %}}
+All administrative Lambda functions validate the `cognito:groups` claim in the JWT Token. Requests from users who do not belong to the `Admin` group are denied.
+{{% /notice %}}

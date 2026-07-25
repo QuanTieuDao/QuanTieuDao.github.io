@@ -184,3 +184,7 @@ A successful response is similar to the following:
 ```
 
 ![Get scan result successfully](/images/5-Workshop/5.8/5.8.5/5.8.5.1.png)
+
+{{% notice note %}}
+The `threats`, `statusReasons`, `categories`, and `suspiciousLinks` arrays are limited to a maximum of 20 elements. Each string value is truncated to a maximum length of 500 characters before being returned to the client.
+{{% /notice %}}

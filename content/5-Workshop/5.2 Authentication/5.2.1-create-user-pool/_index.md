@@ -35,7 +35,7 @@ Amazon Cognito User Pool is used to manage user accounts, authenticate users, an
 
 5. Create an App Client by choosing **Create app client**.
 
-![endpoint](/images/5-Workshop/5.2/5.2.1/5.2.1.3.png)
+![endpoint](/images/5-Workshop/5.2.1/5.2.1.3.png)
 
     After the App Client has been created successfully, review the configuration and save the following information for deployment:
 

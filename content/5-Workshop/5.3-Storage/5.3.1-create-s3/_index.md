@@ -67,3 +67,6 @@ After all three buckets have been created, verify that they appear in the Amazon
 
 ![S3 bucket list](/images/5-Workshop/5.3/5.3.1/5.3.1.3.png)
 
+{{% notice note %}}
+Keep **Block Public Access** enabled for all three buckets. Documents are uploaded through Presigned URLs, so public access to the buckets is not required.
+{{% /notice %}}

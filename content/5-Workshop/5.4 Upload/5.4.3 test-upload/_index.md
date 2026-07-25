@@ -65,3 +65,6 @@ Open Amazon DynamoDB and verify the `SecureDocuments` table. A new record will b
 
 ![DynamoDB record](/images/5-Workshop/5.4/5.4.3/5.4.3.3.png)
 
+{{% notice note %}}
+The Presigned URL is valid only for the configured expiration period. With a value of `900`, the URL expires after 15 minutes and must be generated again if the file has not been uploaded.
+{{% /notice %}}

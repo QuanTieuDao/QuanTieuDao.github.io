@@ -147,3 +147,7 @@ A successful response is similar to the following:
 ```
 
 ![List documents successfully](/images/5-Workshop/5.8/5.8.1/5.8.1.1.png)
+
+{{% notice note %}}
+The Lambda function uses a `Query` operation on the `UserCreatedAtIndex` instead of scanning the entire table, ensuring that only documents belonging to the currently authenticated user are returned.
+{{% /notice %}}

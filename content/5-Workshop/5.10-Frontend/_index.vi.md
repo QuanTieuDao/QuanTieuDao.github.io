@@ -25,4 +25,6 @@ Thực hiện các trang theo thứ tự:
 
 Trình duyệt không nhận AWS access key và không truy cập trực tiếp các bucket dữ liệu, ngoại trừ presigned URL S3 có thời hạn ngắn. Mọi quyền API vẫn được thực thi bởi API Gateway và Lambda.
 
-
+{{% notice warning %}}
+Các giá trị có tên bắt đầu bằng `VITE_` sẽ được đưa vào browser bundle. Chỉ dùng chúng cho cấu hình công khai như ID, domain, region và API URL. Không đặt mật khẩu, client secret, AWS key hoặc presigned URL trong file môi trường frontend.
+{{% /notice %}}

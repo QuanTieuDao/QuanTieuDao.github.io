@@ -12,6 +12,8 @@ In this section, you will configure **Amazon Cognito User Pool** to manage user 
 
 The user's group information is stored in the `cognito:groups` claim of the JWT Token. This allows the system to distinguish between regular users and administrators when they access protected APIs.
 
+
+
 #### Content
 
 - [Create Amazon Cognito User Pool](5.2.1-create-user-pool/)

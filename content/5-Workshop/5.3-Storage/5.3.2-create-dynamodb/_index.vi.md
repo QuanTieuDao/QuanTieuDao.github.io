@@ -66,4 +66,6 @@ Index này hỗ trợ truy vấn danh sách tài liệu theo người dùng và 
 }
 ```
 
-
+{{% notice note %}}
+Khi tạo bảng, chỉ cần khai báo khóa chính và index. Các thuộc tính còn lại sẽ được Lambda thêm vào khi tài liệu được tải lên và xử lý.
+{{% /notice %}}

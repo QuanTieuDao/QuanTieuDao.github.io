@@ -79,3 +79,11 @@ Chỉ thực hiện khi frontend cần tải hoặc xem trước tài liệu tr�
 ]
 ```
 
+
+{{% notice warning %}}
+Không sử dụng `*` trong **AllowedOrigins** ở phiên bản hoàn thiện. Chỉ cho phép domain localhost dùng khi phát triển và domain CloudFront chính thức của dự án.
+{{% /notice %}}
+
+{{% notice note %}}
+CORS không làm bucket trở thành public. Quyền truy cập vẫn được kiểm soát bằng IAM, bucket policy và Presigned URL.
+{{% /notice %}}

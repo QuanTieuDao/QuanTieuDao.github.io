@@ -45,3 +45,7 @@ GET    /documents/{documentId}/scan-result
 ```
 
 Each Lambda function retrieves the user's identity from the `sub` claim in the JWT token. Before returning document information, generating a download URL, or deleting a document, the Lambda function verifies that the document's `userId` matches the currently authenticated user.
+
+{{% notice note %}}
+Documents marked with the `DELETED` status are no longer displayed in the document list. A document can only be downloaded when its status is `SAFE`, the final decision is `ALLOW`, and the object is stored in the `clean/` prefix.
+{{% /notice %}}

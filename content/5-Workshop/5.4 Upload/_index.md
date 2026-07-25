@@ -25,3 +25,6 @@ After completing this section, the system will be able to:
 + Issue a Presigned URL that allows the Frontend to upload directly to Amazon S3.
 + Limit the URL validity period without making the S3 bucket public.
 
+{{% notice note %}}
+Newly uploaded documents are stored under the `quarantine/` prefix and are not considered safe yet. A document is moved to the safe storage area only after malware scanning, AI analysis, and the final decision have been completed.
+{{% /notice %}}

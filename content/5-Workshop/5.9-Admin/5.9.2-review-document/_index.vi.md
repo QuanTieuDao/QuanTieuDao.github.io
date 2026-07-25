@@ -251,3 +251,6 @@ Response thành công:
 
 ![Review document successfully](/images/5-Workshop/5.9/5.9.2/5.9.2.1.png)
 
+{{% notice warning %}}
+Lambda sử dụng conditional update. Nếu trạng thái tài liệu thay đổi trong lúc quản trị viên đang đánh giá, API trả `409 Conflict` để tránh ghi đè kết quả xử lý mới hơn.
+{{% /notice %}}

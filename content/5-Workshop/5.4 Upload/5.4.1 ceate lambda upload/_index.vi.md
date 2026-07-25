@@ -303,4 +303,6 @@ Role thực thi của Lambda cần có các quyền chính:
     ]
 }
 ````
-
+{{% notice warning %}}
+Không thêm khoảng trắng ở đầu hoặc cuối giá trị `SecureDocuments` trong Environment variables. Khoảng trắng có thể khiến Lambda truy cập sai tên bảng DynamoDB.
+{{% /notice %}}---

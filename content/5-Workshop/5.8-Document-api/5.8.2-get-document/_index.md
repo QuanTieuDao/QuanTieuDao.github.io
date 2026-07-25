@@ -167,3 +167,6 @@ A successful response is similar to the following:
 
 ![Get document successfully](/images/5-Workshop/5.8/5.8.2/5.8.2.1.png)
 
+{{% notice warning %}}
+If a document belongs to another user, the Lambda function still returns **404 Not Found** to avoid revealing whether the specified `documentId` exists in the system.
+{{% /notice %}}

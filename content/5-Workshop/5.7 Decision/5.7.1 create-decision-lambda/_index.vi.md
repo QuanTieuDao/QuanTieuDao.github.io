@@ -1401,3 +1401,10 @@ Lambda hỗ trợ hai nguồn quyết định:
 + `SYSTEM_RULES`: quyết định tự động từ kết quả GuardDuty và AI.
 + `ADMIN_REVIEW`: quyết định thủ công do quản trị viên gửi từ API đánh giá tài liệu.
 
+{{% notice warning %}}
+Giá trị `ADMIN_GROUP` phải giống chính xác tên nhóm trong Amazon Cognito. Nếu nhóm đã tạo có tên `Admins`, không cấu hình giá trị thành `admin`.
+{{% /notice %}}
+
+{{% notice note %}}
+Decision Engine chỉ cho phép chuyển tài liệu sang vùng `clean/` khi GuardDuty đã trả về `NO_THREATS_FOUND`.
+{{% /notice %}}

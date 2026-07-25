@@ -250,3 +250,7 @@ Successful response:
 ```
 
 ![Review document successfully](/images/5-Workshop/5.9/5.9.2/5.9.2.1.png)
+
+{{% notice warning %}}
+The Lambda function uses conditional updates. If the document status changes while an administrator is reviewing it, the API returns `409 Conflict` to prevent newer processing results from being overwritten.
+{{% /notice %}}

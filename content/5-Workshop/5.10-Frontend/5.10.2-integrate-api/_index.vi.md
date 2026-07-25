@@ -188,6 +188,10 @@ export async function uploadFileToS3(
 }
 ```
 
+{{% notice warning %}}
+Request `PUT` đến presigned S3 URL không dùng `apiClient` và không gắn Cognito access token. Header `Content-Type` phải giống loại nội dung đã dùng khi yêu cầu presigned URL.
+{{% /notice %}}
+
 ```text
 SAFE
 REJECTED

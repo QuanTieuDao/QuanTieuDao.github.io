@@ -8,6 +8,10 @@ pre : " <b> 5.12. </b> "
 
 Xóa tài nguyên workshop sau khi kiểm thử để tránh chi phí ngoài dự kiến và loại bỏ dữ liệu thử nghiệm, thông tin xác thực cùng endpoint công khai.
 
+{{% notice danger %}}
+Cleanup có tính phá hủy và thường không thể hoàn tác. Trước khi xóa, hãy xác minh AWS account ID, mọi Region đang dùng, tên tài nguyên và tài nguyên có được workload khác chia sẻ hay không. Không áp dụng nguyên checklist này cho tài khoản production.
+{{% /notice %}}
+
 Thực hiện đúng thứ tự bên dưới. Xóa IAM role, bucket hoặc table quá sớm có thể khiến dịch vụ không hoàn tất xử lý hoặc làm tài nguyên phụ thuộc khó xóa hơn.
 
 ## 1. Lưu bằng chứng và xác minh phạm vi
@@ -165,6 +169,10 @@ securedocs-frontend-<account-id>
 2. Chọn **Empty** trong S3 console và xác nhận xóa vĩnh viễn.
 3. Khi versioning đã bật hoặc suspended, xác minh **mọi object version và mọi delete marker** đều bị xóa.
 4. Xóa bucket đã trống.
+
+{{% notice warning %}}
+`aws s3 rm --recursive` xóa object hiện tại nhưng tự nó chưa đủ cho bucket có versioning; lệnh có thể để lại noncurrent version và delete marker. Không thể xóa bucket đến khi mọi version và delete marker biến mất.
+{{% /notice %}}
 
 Dùng kiểm tra chỉ đọc trước khi xóa bucket:
 

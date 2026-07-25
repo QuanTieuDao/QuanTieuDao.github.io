@@ -67,3 +67,6 @@ Mở Amazon DynamoDB và kiểm tra bảng `SecureDocuments`. Một bản ghi m�
 
 ![DynamoDB record](/images/5-Workshop/5.4/5.4.3/5.4.3.3.png)
 
+{{% notice note %}}
+Presigned URL chỉ có hiệu lực trong khoảng thời gian được cấu hình. Với giá trị `900`, URL hết hạn sau 15 phút và cần được tạo lại nếu chưa tải file lên.
+{{% /notice %}}

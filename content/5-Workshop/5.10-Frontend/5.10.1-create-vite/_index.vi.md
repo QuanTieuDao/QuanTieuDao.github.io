@@ -189,4 +189,8 @@ Tạo các route:
 
 Yêu cầu phiên đã xác thực cho các route tài liệu. Chỉ hiển thị menu Admin khi group trong access token chứa `Admin` và bảo vệ mọi route `/admin/*` bằng cùng điều kiện ở frontend.
 
+{{% notice warning %}}
+Kiểm tra group ở frontend chỉ bảo vệ giao diện. API Gateway và các Lambda quản trị ở phần 5.9 vẫn phải xác minh token cùng nhóm `Admins`.
+{{% /notice %}}
+
 Trước khi tiếp tục, hãy xác nhận đăng nhập chuyển đến Cognito, callback quay lại `/callback`, refresh vẫn giữ phiên, logout trở về `/` và người dùng thường không mở được route Admin.

@@ -167,4 +167,6 @@ Response thành công có dạng:
 
 ![Get document successfully](/images/5-Workshop/5.8/5.8.2/5.8.2.1.png)
 
-
+{{% notice warning %}}
+Khi tài liệu thuộc người dùng khác, Lambda vẫn trả `404 Not Found` để không tiết lộ rằng `documentId` đó đang tồn tại trong hệ thống.
+{{% /notice %}}

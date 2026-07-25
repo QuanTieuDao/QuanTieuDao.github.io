@@ -84,4 +84,6 @@ CLEAN_PREFIX=documents/
 REJECTED_PREFIX=rejected/
 ```
 
-
+{{% notice note %}}
+Không cần tạo thủ công các prefix năm, tháng và ngày. Khi Lambda tải object với key tương ứng, Amazon S3 Console sẽ tự hiển thị cấu trúc prefix.
+{{% /notice %}}
