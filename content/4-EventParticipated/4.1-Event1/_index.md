@@ -11,11 +11,10 @@ pre: " <b> 4.1. </b> "
 
 ### Event Information
 
-- **Event:** Workshop
+- **Event:** Workforce Bootcamp – First Cloud AI Journey
 - **Date & Time:** 09:00, June 13, 2026
 - **Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City
 - **Role:** Attendee
-- **Program:** Workforce Bootcamp – First Cloud AI Journey
 - **Internship Company:** Amazon Web Services Viet Nam Company Limited
 
 ### Event Objectives

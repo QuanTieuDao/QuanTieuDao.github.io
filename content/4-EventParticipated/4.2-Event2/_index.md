@@ -13,8 +13,7 @@ pre: " <b> 4.2. </b> "
 - **Event:** FCAJ – Agentic AI Build Week Project Showcase
 - **Date & Time:** 09:00 AM – 12:00 PM, July 25, 2026
 - **Location:** 26th Floor, Bitexco Tower, Ho Chi Minh City
-- **Role:** Participant
-- **Program:** Workforce Bootcamp – First Cloud AI Journey (FCAJ)
+- **Role:** Attendee
 - **Organizer:** Amazon Web Services (AWS) Vietnam
 
 ### Event Objectives

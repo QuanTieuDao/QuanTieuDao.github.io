@@ -14,7 +14,6 @@ pre: " <b> 4.2. </b> "
 - **Thời gian:** 09:00 – 12:00, ngày 25/07/2026
 - **Địa điểm:** Tầng 26, Tòa nhà Bitexco, Thành phố Hồ Chí Minh
 - **Vai trò:** Người tham dự
-- **Chương trình:** Workforce Bootcamp – First Cloud AI Journey (FCAJ)
 - **Đơn vị tổ chức:** Amazon Web Services (AWS) Việt Nam
 
 ### Mục tiêu sự kiện
